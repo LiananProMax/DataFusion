@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataFusion · 量化数据平台</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
+  <!-- TradingView Lightweight Charts -->
+  <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- ═══════ 侧边栏 ═══════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon material-symbols-rounded">hub</span>
+        <span class="brand-text">DataFusion</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-link active" data-page="dashboard">
+          <span class="material-symbols-rounded">dashboard</span>
+          <span>仪表盘</span>
+        </a>
+        <a href="#klines" class="nav-link" data-page="klines">
+          <span class="material-symbols-rounded">candlestick_chart</span>
+          <span>K线数据</span>
+        </a>
+        <a href="#trades" class="nav-link" data-page="trades">
+          <span class="material-symbols-rounded">swap_vert</span>
+          <span>成交数据</span>
+        </a>
+        <a href="#depth" class="nav-link" data-page="depth">
+          <span class="material-symbols-rounded">menu_book</span>
+          <span>深度数据</span>
+        </a>
+        <a href="#market" class="nav-link" data-page="market">
+          <span class="material-symbols-rounded">monitoring</span>
+          <span>市场概览</span>
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a href="#tasks" class="nav-link" data-page="tasks">
+          <span class="material-symbols-rounded">task_alt</span>
+          <span>任务管理</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status" id="apiStatusDot">
+          <span class="status-dot"></span>
+          <span class="status-label">检测中…</span>
+        </div>
+        <div class="db-size" id="dbSizeLabel">-</div>
+      </div>
+    </aside>
+
+    <!-- ═══════ 主内容 ═══════ -->
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle">
+          <span class="material-symbols-rounded">menu</span>
+        </button>
+        <h1 class="page-title" id="pageTitle">仪表盘</h1>
+        <div class="topbar-right">
+          <span class="clock" id="clock"></span>
+        </div>
+      </header>
+
+      <div class="content-wrapper" id="contentArea">
+        <!-- 动态渲染 -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
